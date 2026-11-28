@@ -1,0 +1,12 @@
+**/.git/
+**/.metadata/
+**/node_modules/
+**/target/
+**/dist/
+**/.vite/
+**/.settings/
+**/.classpath
+**/.project
+**/.idea/
+**/*.iml
+**/hs_err_pid*.log

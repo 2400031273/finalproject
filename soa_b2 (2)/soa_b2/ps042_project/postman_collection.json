@@ -1,0 +1,11 @@
+{
+  "info": {"name":"PS042 - Digital Capital Campaign","schema":"https://schema.getpostman.com/json/collection/v2.1.0/collection.json"},
+  "variable": [{"key":"baseUrl","value":"http://localhost:8090"},{"key":"token","value":""}],
+  "item": [
+    {"name":"Register Creator","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"username\":\"varun\",\"password\":\"varun123\",\"role\":\"CREATOR\"}"},"url":{"raw":"{{baseUrl}}/auth/register","host":["{{baseUrl}}"],"path":["auth","register"]}}},
+    {"name":"Login Creator","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"}],"body":{"mode":"raw","raw":"{\"username\":\"varun\",\"password\":\"varun123\"}"},"url":{"raw":"{{baseUrl}}/auth/login","host":["{{baseUrl}}"],"path":["auth","login"]}}},
+    {"name":"Create Campaign","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"body":{"mode":"raw","raw":"{\"title\":\"Clean Water Initiative\",\"description\":\"Community water project\",\"goalAmount\":100000}"},"url":{"raw":"{{baseUrl}}/campaigns","host":["{{baseUrl}}"],"path":["campaigns"]}}},
+    {"name":"List Campaigns","request":{"method":"GET","header":[{"key":"Authorization","value":"Bearer {{token}}"}],"url":{"raw":"{{baseUrl}}/campaigns","host":["{{baseUrl}}"],"path":["campaigns"]}}},
+    {"name":"Contribution","request":{"method":"POST","header":[{"key":"Content-Type","value":"application/json"},{"key":"Authorization","value":"Bearer {{token}}"}],"body":{"mode":"raw","raw":"{\"campaignId\":1,\"amount\":5000}"},"url":{"raw":"{{baseUrl}}/contributions","host":["{{baseUrl}}"],"path":["contributions"]}}}
+  ]
+}
